@@ -1,0 +1,155 @@
+.footer {
+    width: 100%;
+    padding: 32px 0 24px;
+    background: $color-accent;
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 30px;
+        margin-bottom: 35px;
+    }
+
+    &__logo {
+        font-size: 26px;
+        font-weight: $font-weight-medium;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+            opacity: 0.7;
+            text-decoration: none;
+        }
+    }
+
+    &__menu,
+    &__contacts {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &__subscribe {
+        width: 320px;
+    }
+
+    &__bottom {
+        padding-top: 16px;
+        margin-top: 20px;
+        border-top: 1px solid $color-border;
+    }
+
+    &__copyright {
+        font-size: 12px;
+        color: $color-gray;
+    }
+}
+
+.menu__title,
+.contacts__title {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: $font-weight-medium;
+}
+
+.nav__list--column {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style: none;
+
+    .nav__link {
+        font-size: 12px;
+        color: $color-gray;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: $color-black;
+            text-decoration: underline;
+        }
+    }
+}
+
+.contacts__link {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: $color-gray;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: $color-black;
+        text-decoration: underline;
+    }
+}
+
+.socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+
+    a {
+        width: 18px;
+        height: 18px;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+
+        &:hover {
+            opacity: 0.6;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+    }
+
+    &__icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.subscribe {
+    &__text {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 11px;
+    }
+
+    &__row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    &__input {
+        width: 100%;
+        height: 36px;
+        padding: 0 14px;
+        border: 1px solid #D5D5D5;
+        border-radius: 50px;
+        background: $color-white;
+        font-size: 11px;
+        outline: none;
+        transition: border-color 0.3s ease;
+
+        &:hover,
+        &:focus {
+            border-color: $color-black;
+        }
+    }
+
+    &__button {
+        width: 100%;
+        height: 36px;
+        border: 1px solid #EEEEEE;
+        border-radius: 50px;
+        background: #EEEEEE;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
+        &:hover {
+            border-color: $color-black;
+            background: $color-black;
+            color: $color-white;
+        }
+    }
+}
