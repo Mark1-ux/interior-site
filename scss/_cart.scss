@@ -76,27 +76,30 @@
 
     &__title {
         margin-bottom: 8px;
-        font-size: 20px;
+        font-size: 24px;
+        line-height: 29px;
         font-weight: $font-weight-medium;
     }
 
     &__desc {
         max-width: 276px;
-        margin-bottom: 10px;
-        font-size: 12px;
-        line-height: 1.5;
+        margin-bottom: 12px;
+        font-size: 14px;
+        line-height: 17px;
         color: $color-gray;
     }
 
     &__price {
-        margin-bottom: 12px;
+        margin-bottom: 15px;
+        color: $color-price;
         font-size: 16px;
+        line-height: 20px;
         font-weight: $font-weight-medium;
     }
 
     &__links {
         display: flex;
-        gap: 24px;
+        gap: 30px;
     }
 
     &__favorite,
@@ -104,7 +107,8 @@
         padding: 0;
         border: none;
         background: none;
-        font-size: 12px;
+        font-size: 14px;
+        line-height: 17px;
         color: $color-black;
         text-decoration: underline;
         cursor: pointer;
@@ -174,11 +178,12 @@
     height: 556px;
     padding: 32px 28px;
     background: $color-accent;
-    border-radius: 8px;
+    border-radius: 20px;
 
     &__title {
-        margin-bottom: 36px;
-        font-size: 20px;
+        margin-bottom: 32px;
+        font-size: 24px;
+        line-height: 36px;
         font-weight: $font-weight-semibold;
         text-align: center;
     }
@@ -186,21 +191,22 @@
     &__form {
         display: flex;
         flex-direction: column;
-        gap: 26px;
+        gap: 28px;
 
         .form-group input {
             width: 100%;
-            height: 38px;
+            height: 32px;
             padding: 8px 0;
             border: none;
             border-bottom: 1px solid #D5D5D5;
             background: transparent;
-            font-size: 12px;
+            font-size: 14px;
+            line-height: 17px;
             outline: none;
             transition: border-color 0.3s ease;
 
             &::placeholder {
-                color: #555;
+                color: $color-gray;
             }
 
             &:hover,
@@ -209,37 +215,47 @@
             }
         }
 
-        // Кнопка «Оформить заказ»: чёрная, с плавным ховером и конечной анимацией
+        // Кнопка «Оформить заказ»: белая, при наведении чёрная, конечная анимация
         .btn {
-            width: 100%;
-            height: 37px;
-            margin-top: 16px;
+            align-self: center;
+            width: 290px;
+            max-width: 100%;
+            height: 44px;
+            margin-top: 14px;
             border: 1px solid $color-black;
-            border-radius: 50px;
-            background: $color-black;
-            color: $color-white;
-            font-size: 12px;
+            border-radius: 20px;
+            background: $color-white;
+            color: $color-black;
+            font-size: 16px;
+            line-height: 20px;
             cursor: pointer;
             transition: background-color 0.3s ease, color 0.3s ease;
             animation: checkout-pulse 1.4s ease-in-out 0.3s 2;
 
             &:hover {
-                background: $color-white;
-                color: $color-black;
+                background: $color-black;
+                color: $color-white;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: default;
+                animation: none;
             }
         }
     }
 
     &__total {
-        margin-top: 26px;
-        font-size: 16px;
+        margin-top: 22px;
+        font-size: 24px;
+        line-height: 29px;
         text-align: center;
     }
 
     &__price {
-        margin-left: 4px;
-        font-size: 19px;
-        font-weight: $font-weight-semibold;
+        font-size: 24px;
+        line-height: 29px;
+        font-weight: $font-weight-medium;
         white-space: nowrap;
     }
 }
@@ -273,25 +289,31 @@
     }
 
     .product__name {
-        margin-bottom: 6px;
-        font-size: 20px;
+        margin-bottom: 8px;
+        font-size: 24px;
+        line-height: 29px;
         font-weight: $font-weight-medium;
     }
 
     .product__description {
         max-width: 370px;
-        margin-bottom: 10px;
-        font-size: 12px;
-        line-height: 1.5;
+        margin-bottom: 12px;
+        font-size: 14px;
+        line-height: 17px;
         color: $color-gray;
     }
 
     .product__price {
-        font-size: 20px;
+        color: $color-price;
+        font-size: 24px;
+        line-height: 29px;
+        font-weight: $font-weight-medium;
     }
 
     .product__old-price {
-        font-size: 16px;
+        font-size: 24px;
+        line-height: 29px;
+        font-weight: $font-weight-medium;
     }
 }
 

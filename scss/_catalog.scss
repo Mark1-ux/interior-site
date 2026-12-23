@@ -118,8 +118,9 @@
     }
 
     &__name {
-        margin-bottom: 6px;
-        font-size: 20px;
+        margin-bottom: 8px;
+        font-size: 24px;
+        line-height: 29px;
         font-weight: $font-weight-medium;
     }
 
@@ -127,25 +128,29 @@
         flex-grow: 1;
         margin-bottom: 12px;
         color: $color-gray;
-        font-size: 12px;
-        line-height: 1.5;
+        font-size: 14px;
+        line-height: 17px;
     }
 
     &__price-wrap {
         display: flex;
         align-items: baseline;
-        gap: 12px;
+        gap: 32px;
         margin-top: auto;
     }
 
     &__price {
-        font-size: 20px;
+        color: $color-price;
+        font-size: 24px;
+        line-height: 29px;
         font-weight: $font-weight-medium;
     }
 
     &__old-price {
-        font-size: 16px;
         color: $color-gray;
+        font-size: 24px;
+        line-height: 29px;
+        font-weight: $font-weight-medium;
         text-decoration: line-through;
     }
 }
@@ -228,20 +233,23 @@
         }
 
         .product__name {
-            margin-bottom: 5px;
-            font-size: 20px;
+            margin-bottom: 8px;
+            font-size: 24px;
+            line-height: 29px;
             font-weight: $font-weight-medium;
         }
 
         .product__description {
-            margin-bottom: 8px;
-            font-size: 12px;
-            line-height: 1.5;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 17px;
             color: $color-gray;
         }
 
         .product__price {
-            font-size: 20px;
+            color: $color-price;
+            font-size: 24px;
+            line-height: 29px;
             font-weight: $font-weight-medium;
         }
     }
