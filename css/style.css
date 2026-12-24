@@ -478,6 +478,293 @@ img {
 .filter__arrow {
   width: 10px;
   height: 6px;
+  transition: transform 0.3s ease;
+}
+.filter.is-open .filter__arrow {
+  transform: rotate(180deg);
+}
+.filter__form {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -16px;
+  z-index: 20;
+  width: 548px;
+  max-width: calc(100vw - 40px);
+  padding: 28px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  color: #000000;
+}
+.filter__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "delivery room" "price room" "color room" "submit submit";
+  -moz-column-gap: 48px;
+       column-gap: 48px;
+  row-gap: 24px;
+}
+.filter__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.filter__group--delivery {
+  grid-area: delivery;
+}
+.filter__group--price {
+  grid-area: price;
+}
+.filter__group--room {
+  grid-area: room;
+}
+.filter__group--color {
+  grid-area: color;
+}
+.filter__legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.filter__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.filter__radio {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid #C4C4C4;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+.filter__radio:checked {
+  border-color: #000000;
+  background: #000000;
+  box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+.filter__checkbox {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid #C4C4C4;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+.filter__checkbox:checked {
+  border-color: #000000;
+  background-color: #000000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.filter__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 4px;
+  max-width: 120px;
+}
+.filter__color {
+  display: inline-flex;
+  cursor: pointer;
+}
+.filter__colors .filter__checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background-size: 10px 8px;
+}
+.filter__checkbox--white {
+  background-color: #FFFFFF;
+  border-color: #C4C4C4;
+}
+.filter__checkbox--white:checked {
+  border-color: #000000;
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.filter__checkbox--black {
+  background-color: #1A1A1A;
+  border-color: #1A1A1A;
+}
+.filter__checkbox--black:checked {
+  border-color: #000000;
+  background-color: #1A1A1A;
+}
+.filter__checkbox--gray {
+  background-color: #9E9E9E;
+  border-color: #9E9E9E;
+}
+.filter__checkbox--gray:checked {
+  border-color: #000000;
+  background-color: #9E9E9E;
+}
+.filter__checkbox--red {
+  background-color: #E2574C;
+  border-color: #E2574C;
+}
+.filter__checkbox--red:checked {
+  border-color: #000000;
+  background-color: #E2574C;
+}
+.filter__checkbox--orange {
+  background-color: #F5A623;
+  border-color: #F5A623;
+}
+.filter__checkbox--orange:checked {
+  border-color: #000000;
+  background-color: #F5A623;
+}
+.filter__checkbox--green {
+  background-color: #5BAE6B;
+  border-color: #5BAE6B;
+}
+.filter__checkbox--green:checked {
+  border-color: #000000;
+  background-color: #5BAE6B;
+}
+.filter__checkbox--lightblue {
+  background-color: #6EC6F2;
+  border-color: #6EC6F2;
+}
+.filter__checkbox--lightblue:checked {
+  border-color: #000000;
+  background-color: #6EC6F2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.filter__checkbox--blue {
+  background-color: #3F6AD8;
+  border-color: #3F6AD8;
+}
+.filter__checkbox--blue:checked {
+  border-color: #000000;
+  background-color: #3F6AD8;
+}
+.filter__checkbox--purple {
+  background-color: #8B5CF6;
+  border-color: #8B5CF6;
+}
+.filter__checkbox--purple:checked {
+  border-color: #000000;
+  background-color: #8B5CF6;
+}
+.filter__checkbox--pink {
+  background-color: #F28CB1;
+  border-color: #F28CB1;
+}
+.filter__checkbox--pink:checked {
+  border-color: #000000;
+  background-color: #F28CB1;
+}
+.filter__price-label {
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.filter__range {
+  position: relative;
+  height: 20px;
+}
+.filter__range-track, .filter__range-fill {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+}
+.filter__range-track {
+  left: 0;
+  right: 0;
+  background: #E5E5E5;
+}
+.filter__range-fill {
+  left: 0;
+  right: 0;
+  background: #000000;
+}
+.filter__range-input {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  margin: -2px 0 0;
+  background: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  pointer-events: none;
+  outline: none;
+}
+.filter__range-input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+  border: none;
+}
+.filter__range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  background: #FFFFFF;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.filter__range-input::-moz-range-track {
+  height: 4px;
+  background: transparent;
+  border: none;
+}
+.filter__range-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  background: #FFFFFF;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.filter__submit {
+  grid-area: submit;
+  justify-self: end;
+  width: 196px;
+  height: 36px;
+  border: 1px solid #000000;
+  border-radius: 50px;
+  background: #FFFFFF;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.filter__submit:hover {
+  background: #000000;
+  color: #FFFFFF;
 }
 
 .cart {
@@ -1019,6 +1306,9 @@ img {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
   }
+  .filter__form {
+    width: 500px;
+  }
   .footer .logo,
   .footer__logo {
     display: none;
@@ -1198,6 +1488,73 @@ img {
     width: 182px;
     height: 36px;
     font-size: 13px;
+  }
+  .filter__form {
+    top: calc(100% + 8px);
+    left: 0;
+    right: auto;
+    width: 190px;
+    max-width: none;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .filter__content {
+    grid-template-columns: 1fr;
+    grid-template-areas: "delivery" "price" "color" "room" "submit";
+    row-gap: 16px;
+  }
+  .filter__legend {
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 16px;
+  }
+  .filter__options {
+    gap: 6px;
+  }
+  .filter__option {
+    gap: 8px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .filter__radio,
+  .filter__checkbox {
+    width: 14px;
+    height: 14px;
+  }
+  .filter__checkbox {
+    border-radius: 3px;
+  }
+  .filter__colors {
+    gap: 6px 4px;
+    max-width: 110px;
+  }
+  .filter__colors .filter__checkbox {
+    width: 14px;
+    height: 14px;
+    background-size: 8px 7px;
+  }
+  .filter__price-label {
+    margin-bottom: 6px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .filter__range {
+    height: 16px;
+  }
+  .filter__range-input::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+  }
+  .filter__range-input::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+  }
+  .filter__submit {
+    justify-self: center;
+    width: 123px;
+    height: 30px;
+    font-size: 12px;
   }
   .catalog-controls .catalog__sort {
     width: 227px;

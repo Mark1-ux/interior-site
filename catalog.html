@@ -47,13 +47,144 @@
                     <span>Каталог товаров</span>
                 </div>
                 <div class="catalog-controls">
-                    <div class="filter">
-                        <button class="filter__button" type="button">
+                    <div class="filter is-open">
+                        <button class="filter__button" type="button" id="filterButton" aria-expanded="true" aria-controls="filterForm">
                             <span>Фильтрация</span>
                             <svg class="filter__arrow" viewBox="0 0 10 6" aria-hidden="true">
                                 <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/>
                             </svg>
                         </button>
+
+                        <!-- Выпадающая форма фильтра -->
+                        <form class="filter__form" id="filterForm" action="catalog.html" method="get">
+                            <div class="filter__content">
+
+                                <!-- Сроки доставки -->
+                                <fieldset class="filter__group filter__group--delivery">
+                                    <legend class="filter__legend">Сроки доставки</legend>
+                                    <div class="filter__options">
+                                        <label class="filter__option">
+                                            <input class="filter__radio" type="radio" name="delivery" value="any" checked>
+                                            <span>Неважно</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__radio" type="radio" name="delivery" value="today">
+                                            <span>Сегодня</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__radio" type="radio" name="delivery" value="tomorrow">
+                                            <span>Завтра</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__radio" type="radio" name="delivery" value="3days">
+                                            <span>До 3 дней</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__radio" type="radio" name="delivery" value="7days">
+                                            <span>До 7 дней</span>
+                                        </label>
+                                    </div>
+                                </fieldset>
+
+                                <!-- Цена -->
+                                <fieldset class="filter__group filter__group--price">
+                                    <legend class="filter__legend">Цена</legend>
+                                    <p class="filter__price-label">от <span id="priceMinLabel">0</span> руб. до <span id="priceMaxLabel">100000</span> руб.</p>
+                                    <div class="filter__range">
+                                        <div class="filter__range-track"></div>
+                                        <div class="filter__range-fill" id="priceFill"></div>
+                                        <input class="filter__range-input filter__range-input--min" type="range" id="priceMin" name="price_min" min="0" max="100000" step="1000" value="0" aria-label="Минимальная цена">
+                                        <input class="filter__range-input filter__range-input--max" type="range" id="priceMax" name="price_max" min="0" max="100000" step="1000" value="100000" aria-label="Максимальная цена">
+                                    </div>
+                                </fieldset>
+
+                                <!-- Цвет -->
+                                <fieldset class="filter__group filter__group--color">
+                                    <legend class="filter__legend">Цвет</legend>
+                                    <div class="filter__colors">
+                                        <label class="filter__color" title="Белый">
+                                            <input class="filter__checkbox filter__checkbox--white" type="checkbox" name="color[]" value="white" aria-label="Белый">
+                                        </label>
+                                        <label class="filter__color" title="Чёрный">
+                                            <input class="filter__checkbox filter__checkbox--black" type="checkbox" name="color[]" value="black" aria-label="Чёрный">
+                                        </label>
+                                        <label class="filter__color" title="Серый">
+                                            <input class="filter__checkbox filter__checkbox--gray" type="checkbox" name="color[]" value="gray" aria-label="Серый">
+                                        </label>
+                                        <label class="filter__color" title="Красный">
+                                            <input class="filter__checkbox filter__checkbox--red" type="checkbox" name="color[]" value="red" aria-label="Красный">
+                                        </label>
+                                        <label class="filter__color" title="Оранжевый">
+                                            <input class="filter__checkbox filter__checkbox--orange" type="checkbox" name="color[]" value="orange" aria-label="Оранжевый">
+                                        </label>
+                                        <label class="filter__color" title="Зелёный">
+                                            <input class="filter__checkbox filter__checkbox--green" type="checkbox" name="color[]" value="green" aria-label="Зелёный">
+                                        </label>
+                                        <label class="filter__color" title="Голубой">
+                                            <input class="filter__checkbox filter__checkbox--lightblue" type="checkbox" name="color[]" value="lightblue" aria-label="Голубой">
+                                        </label>
+                                        <label class="filter__color" title="Синий">
+                                            <input class="filter__checkbox filter__checkbox--blue" type="checkbox" name="color[]" value="blue" aria-label="Синий">
+                                        </label>
+                                        <label class="filter__color" title="Фиолетовый">
+                                            <input class="filter__checkbox filter__checkbox--purple" type="checkbox" name="color[]" value="purple" aria-label="Фиолетовый">
+                                        </label>
+                                        <label class="filter__color" title="Розовый">
+                                            <input class="filter__checkbox filter__checkbox--pink" type="checkbox" name="color[]" value="pink" aria-label="Розовый">
+                                        </label>
+                                    </div>
+                                </fieldset>
+
+                                <!-- Тип комнаты -->
+                                <fieldset class="filter__group filter__group--room">
+                                    <legend class="filter__legend">Тип комнаты</legend>
+                                    <div class="filter__options">
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="kitchen" checked>
+                                            <span>Кухня и столовая</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="bath" checked>
+                                            <span>Ванная комната</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="kids">
+                                            <span>Детская комната</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="office">
+                                            <span>Домашний офис</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="living">
+                                            <span>Гостиная</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="hall">
+                                            <span>Прихожая</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="bedroom">
+                                            <span>Спальня</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="wardrobe">
+                                            <span>Гардероб</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="country">
+                                            <span>Дача</span>
+                                        </label>
+                                        <label class="filter__option">
+                                            <input class="filter__checkbox" type="checkbox" name="room[]" value="light">
+                                            <span>Свет</span>
+                                        </label>
+                                    </div>
+                                </fieldset>
+
+                                <button class="filter__submit" type="submit">Применить</button>
+                            </div>
+                        </form>
                     </div>
 
                     <select class="catalog__sort" aria-label="Сортировка товаров">
@@ -266,6 +397,85 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Кнопка «Фильтрация» открывает и закрывает форму
+        const filter = document.querySelector('.filter');
+        const filterButton = document.getElementById('filterButton');
+        const filterForm = document.getElementById('filterForm');
+
+        function closeFilter() {
+            filterForm.hidden = true;
+            filter.classList.remove('is-open');
+            filterButton.setAttribute('aria-expanded', 'false');
+        }
+
+        filterButton.addEventListener('click', function () {
+            if (filterForm.hidden) {
+                filterForm.hidden = false;
+                filter.classList.add('is-open');
+                filterButton.setAttribute('aria-expanded', 'true');
+            } else {
+                closeFilter();
+            }
+        });
+
+        // Закрываем форму по клику мимо неё и по клавише Esc
+        document.addEventListener('click', function (event) {
+            if (!filter.contains(event.target)) {
+                closeFilter();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeFilter();
+            }
+        });
+
+        // Ползунок цены: два бегунка от 0 до 100000 руб.
+        const priceMin = document.getElementById('priceMin');
+        const priceMax = document.getElementById('priceMax');
+        const priceFill = document.getElementById('priceFill');
+        const priceMinLabel = document.getElementById('priceMinLabel');
+        const priceMaxLabel = document.getElementById('priceMaxLabel');
+
+        function updatePrice(event) {
+            let min = Number(priceMin.value);
+            let max = Number(priceMax.value);
+            const gap = 5000;
+
+            // Бегунки не должны заходить друг за друга
+            if (max - min < gap) {
+                if (event && event.target === priceMin) {
+                    min = max - gap;
+                    priceMin.value = min;
+                } else {
+                    max = min + gap;
+                    priceMax.value = max;
+                }
+            }
+
+            priceMinLabel.textContent = min;
+            priceMaxLabel.textContent = max;
+
+            // Закрашиваем часть полоски между бегунками
+            const left = (min / 100000) * 100;
+            const right = 100 - (max / 100000) * 100;
+            priceFill.style.left = left + '%';
+            priceFill.style.right = right + '%';
+        }
+
+        priceMin.addEventListener('input', updatePrice);
+        priceMax.addEventListener('input', updatePrice);
+        updatePrice();
+
+        // Кнопка «Применить» закрывает форму
+        filterForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            closeFilter();
+        });
+    </script>
 
 </body>
 </html>

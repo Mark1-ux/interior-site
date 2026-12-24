@@ -113,6 +113,11 @@
         gap: 24px;
     }
 
+    // На планшете окно фильтра чуть уже, чтобы не вылезало за экран
+    .filter__form {
+        width: 500px;
+    }
+
     // На планшете и мобилке логотип в подвале скрыт (как в макете)
     .footer .logo,
     .footer__logo {
@@ -330,6 +335,93 @@
         width: 182px;
         height: 36px;
         font-size: 13px;
+    }
+
+    // На мобилке форма узкая, в один столбец, как в макете
+    .filter__form {
+        top: calc(100% + 8px);
+        left: 0;
+        right: auto;
+        width: 190px;
+        max-width: none;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .filter__content {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "delivery"
+            "price"
+            "color"
+            "room"
+            "submit";
+        row-gap: 16px;
+    }
+
+    .filter__legend {
+        margin-bottom: 8px;
+        font-size: 13px;
+        line-height: 16px;
+    }
+
+    .filter__options {
+        gap: 6px;
+    }
+
+    .filter__option {
+        gap: 8px;
+        font-size: 11px;
+        line-height: 16px;
+    }
+
+    .filter__radio,
+    .filter__checkbox {
+        width: 14px;
+        height: 14px;
+    }
+
+    .filter__checkbox {
+        border-radius: 3px;
+    }
+
+    .filter__colors {
+        gap: 6px 4px;
+        max-width: 110px;
+    }
+
+    .filter__colors .filter__checkbox {
+        width: 14px;
+        height: 14px;
+        background-size: 8px 7px;
+    }
+
+    .filter__price-label {
+        margin-bottom: 6px;
+        font-size: 11px;
+        line-height: 16px;
+    }
+
+    .filter__range {
+        height: 16px;
+    }
+
+    .filter__range-input::-webkit-slider-thumb {
+        width: 14px;
+        height: 14px;
+        margin-top: -5px;
+    }
+
+    .filter__range-input::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+    }
+
+    .filter__submit {
+        justify-self: center;
+        width: 123px;
+        height: 30px;
+        font-size: 12px;
     }
 
     .catalog-controls .catalog__sort {
